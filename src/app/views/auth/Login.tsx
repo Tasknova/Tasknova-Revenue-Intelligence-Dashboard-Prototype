@@ -37,10 +37,11 @@ export function Login() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-teal-50 flex items-center justify-center p-4">
       <Card className="w-full max-w-md p-8 shadow-xl">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-teal-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <span className="text-white font-bold text-2xl">T</span>
-          </div>
-          <h1 className="text-2xl font-semibold text-gray-900 mb-2">Welcome to Tasknova</h1>
+          <img
+            src="/tasknova-logo.png"
+            alt="Tasknova"
+            className="h-16 w-auto mx-auto mb-4 object-contain"
+          />
           <p className="text-gray-600">Sign in to your account</p>
         </div>
 

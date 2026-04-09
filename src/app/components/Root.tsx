@@ -231,6 +231,7 @@ export function Root() {
 
   const showOnboarding = userRole === "manager" || userRole === "admin";
   const userPlan = userRole === "admin" ? "enterprise" : userRole === "manager" ? "professional" : "trial";
+  const sidebarLogoSrc = isSidebarCollapsed ? "/tasknova-logo-1.png" : "/tasknova-logo.png";
 
   return (
     <EventsProvider>
@@ -242,19 +243,11 @@ export function Root() {
           }`}>
             {/* Logo */}
             <div className="h-14 flex items-center justify-between px-4 border-b border-gray-100">
-              {!isSidebarCollapsed && (
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 bg-blue-600 rounded flex items-center justify-center">
-                    <span className="text-white font-bold text-xs">T</span>
-                  </div>
-                  <span className="font-semibold text-gray-900 text-sm">Tasknova</span>
-                </div>
-              )}
-              {isSidebarCollapsed && (
-                <div className="w-7 h-7 bg-blue-600 rounded flex items-center justify-center mx-auto">
-                  <span className="text-white font-bold text-xs">T</span>
-                </div>
-              )}
+              <img
+                src={sidebarLogoSrc}
+                alt="Tasknova"
+                className={`object-contain ${isSidebarCollapsed ? "h-7 w-7 mx-auto" : "h-8 w-auto"}`}
+              />
             </div>
 
             {/* Navigation */}
