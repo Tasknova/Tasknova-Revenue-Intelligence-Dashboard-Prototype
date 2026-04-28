@@ -30,6 +30,8 @@ import {
   metricDrilldowns,
   recordingSummary,
   revenueSeries,
+  secondaryDashboardMetrics,
+  secondaryMetricDrilldowns,
   sentimentSeries,
   todaysAgenda,
   todaysTasks,
@@ -43,7 +45,10 @@ export function AdminDashboard() {
   const userRole = localStorage.getItem("userRole") || "admin";
 
   const selectedMetric = useMemo(
-    () => metricDrilldowns.find((metric) => metric.id === selectedMetricId),
+    () =>
+      [...metricDrilldowns, ...secondaryMetricDrilldowns].find(
+        (metric) => metric.id === selectedMetricId,
+      ),
     [selectedMetricId],
   );
 
@@ -81,6 +86,18 @@ export function AdminDashboard() {
         {mainTab === "overview" ? (
           <div className="space-y-6 px-8 py-6">
             <AdminKpiGrid metrics={dashboardMetrics} onMetricSelect={setSelectedMetricId} />
+
+            <section>
+              <div className="mb-3">
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  Secondary Metrics
+                </h2>
+              </div>
+              <AdminKpiGrid
+                metrics={secondaryDashboardMetrics}
+                onMetricSelect={setSelectedMetricId}
+              />
+            </section>
 
             <AdminTimeSeriesSection
               revenueSeries={revenueSeries}

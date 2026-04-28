@@ -38,6 +38,10 @@ import {
 import { Button } from "../../components/ui/button";
 import { Badge } from "../../components/ui/badge";
 import { useState } from "react";
+import {
+  MetricDetailSheet,
+  type MetricDetail,
+} from "../../components/dashboard/shared/MetricDetailSheet";
 import { useEvents } from "../../contexts/EventsContext";
 
 // Simplified today's meetings data
@@ -522,6 +526,113 @@ const aiRecommendations = [
   },
 ];
 
+const repMetricDetails: MetricDetail[] = [
+  {
+    id: "quota-attainment",
+    title: "Quota Attainment Detail",
+    description: "A closer look at how current bookings are pacing against personal target.",
+    highlight: "You are within one strong expansion or one net-new close of getting comfortably over plan.",
+    actionLabel: "Open Deals",
+    actionHref: "/deals",
+    rows: [
+      { label: "Booked revenue", value: "$460K", note: "Closed against a $500K quarterly target" },
+      { label: "Gap to plan", value: "$40K", note: "Most likely to close from late-stage enterprise work" },
+      { label: "Momentum", value: "+8%", note: "Trending better than last month on deal progression" },
+    ],
+  },
+  {
+    id: "pipeline-value",
+    title: "Pipeline Value Detail",
+    description: "Pipeline mix across early, active, and late-stage opportunities.",
+    highlight: "Late-stage coverage is healthy enough to protect quota, but early-stage refill still matters.",
+    actionLabel: "Open Pipeline",
+    actionHref: "/deals",
+    rows: [
+      { label: "Total pipeline", value: "$1.2M", note: "Across 8 active opportunities" },
+      { label: "Early stage", value: "$485K", note: "Discovery and demo opportunities needing qualification" },
+      { label: "Late stage", value: "$715K", note: "Proposal and negotiation deals driving near-term forecast" },
+    ],
+  },
+  {
+    id: "win-rate",
+    title: "Win Rate Detail",
+    description: "Conversion quality for opportunities that reached a decision point.",
+    highlight: "Your strongest close pattern is when follow-up happens within 24 hours of a high-intent call.",
+    actionLabel: "Open Analytics",
+    actionHref: "/analytics",
+    rows: [
+      { label: "Won deals", value: "17", note: "Best results came from multi-threaded mid-market opportunities" },
+      { label: "Lost deals", value: "8", note: "Most losses were tied to price anchoring or late stakeholder access" },
+      { label: "Quarterly win rate", value: "68%", note: "Outperforming last quarter by double digits" },
+    ],
+  },
+  {
+    id: "avg-deal-size",
+    title: "Average Deal Size Detail",
+    description: "How your closed-won values are pacing against target.",
+    highlight: "You are landing slightly larger deals when executive alignment happens before proposal stage.",
+    actionLabel: "Open Revenue",
+    actionHref: "/revenue",
+    rows: [
+      { label: "Average closed value", value: "$48K", note: "Measured across current quarter wins" },
+      { label: "Target benchmark", value: "$45K", note: "You are outperforming target average by 7%" },
+      { label: "Largest driver", value: "Enterprise upsell", note: "Higher ACV deals are lifting average contract value" },
+    ],
+  },
+  {
+    id: "meetings-booked",
+    title: "Meetings Booked Detail",
+    description: "Weekly meeting creation against expected top-of-funnel target.",
+    highlight: "You are pacing close to target, with enough room to recover through outbound follow-up this week.",
+    actionLabel: "Open Calendar",
+    actionHref: "/calendar",
+    rows: [
+      { label: "Booked this week", value: "12", note: "Including discovery, demo, and follow-up sessions" },
+      { label: "Target", value: "15", note: "Three more bookings would put you over weekly goal" },
+      { label: "Best source", value: "Post-call follow-up", note: "Fastest meeting creation is coming from warm accounts" },
+    ],
+  },
+  {
+    id: "ai-performance",
+    title: "AI Performance Detail",
+    description: "Composite score across call quality, follow-up speed, and recap quality.",
+    highlight: "Your score is strongest when next steps are explicit and recap emails go out the same day.",
+    actionLabel: "Open Coaching",
+    actionHref: "/coaching",
+    rows: [
+      { label: "Current score", value: "8.4/10", note: "Strong structure and clear call summaries" },
+      { label: "Biggest strength", value: "Discovery flow", note: "Question quality is lifting engagement" },
+      { label: "Biggest gap", value: "Talk-time balance", note: "Some discovery calls still run rep-heavy" },
+    ],
+  },
+  {
+    id: "response-time",
+    title: "Response Time Detail",
+    description: "Speed of first follow-up after inbound and high-intent conversation moments.",
+    highlight: "You are responding fast enough to keep momentum, and there is still room to tighten enterprise follow-ups.",
+    actionLabel: "Open Emails",
+    actionHref: "/emails",
+    rows: [
+      { label: "Average first response", value: "2.4h", note: "Down meaningfully from the previous week" },
+      { label: "Fastest lane", value: "Warm pipeline", note: "Most same-day responses happen after live calls" },
+      { label: "Risk area", value: "Late-day follow-up", note: "A few after-hours replies slip to next morning" },
+    ],
+  },
+  {
+    id: "active-conversations",
+    title: "Active Conversations Detail",
+    description: "Open customer threads across calls, meetings, and emails.",
+    highlight: "Conversation load is healthy, but a few accounts need clearer ownership on next steps.",
+    actionLabel: "Open Customers",
+    actionHref: "/customers",
+    rows: [
+      { label: "Open threads", value: "23", note: "Accounts with active communication in the last 14 days" },
+      { label: "Needs follow-up", value: "6", note: "High-intent conversations waiting on a rep action" },
+      { label: "Most engaged channel", value: "Email", note: "Still the dominant follow-up surface after meetings" },
+    ],
+  },
+];
+
 export function RepDashboard() {
   const { events } = useEvents();
   const [showDialer, setShowDialer] = useState(false);
@@ -529,6 +640,8 @@ export function RepDashboard() {
   const [selectedView, setSelectedView] = useState<"today" | "spiced">("today");
   const [showSetupProgress, setShowSetupProgress] = useState(true);
   const [showRecommendations, setShowRecommendations] = useState(false);
+  const [selectedMetricId, setSelectedMetricId] = useState<string | null>(null);
+  const selectedMetric = repMetricDetails.find((metric) => metric.id === selectedMetricId);
   
   // Filter today's events (March 9, 2026)
   const todaysEvents = events.filter(event => event.date === "2026-03-09");
@@ -581,7 +694,12 @@ export function RepDashboard() {
             </div>
             <div className="grid grid-cols-4 gap-4">
               {/* Quota Attainment */}
-              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("quota-attainment")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">Quota Attainment</span>
                   <Target className="w-4 h-4 text-gray-400" />
@@ -596,9 +714,15 @@ export function RepDashboard() {
                   <span>+8% vs last month</span>
                 </div>
               </div>
+              </button>
 
               {/* Pipeline Value */}
-              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("pipeline-value")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">Pipeline Value</span>
                   <DollarSign className="w-4 h-4 text-gray-400" />
@@ -620,9 +744,15 @@ export function RepDashboard() {
                   <span>+15% growth</span>
                 </div>
               </div>
+              </button>
 
               {/* Win Rate */}
-              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("win-rate")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">Win Rate</span>
                   <Award className="w-4 h-4 text-gray-400" />
@@ -648,9 +778,15 @@ export function RepDashboard() {
                   <span>+12% vs last quarter</span>
                 </div>
               </div>
+              </button>
 
               {/* Average Deal Size */}
-              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("avg-deal-size")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">Avg Deal Size</span>
                   <BarChart3 className="w-4 h-4 text-gray-400" />
@@ -671,6 +807,7 @@ export function RepDashboard() {
                   <span>+7% above target</span>
                 </div>
               </div>
+              </button>
             </div>
           </div>
 
@@ -681,7 +818,12 @@ export function RepDashboard() {
             </div>
             <div className="grid grid-cols-4 gap-4">
               {/* Meetings Booked */}
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("meetings-booked")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-gray-500">Meetings Booked</span>
                   <Calendar className="w-3.5 h-3.5 text-gray-400" />
@@ -695,9 +837,15 @@ export function RepDashboard() {
                   <span className="text-xs font-semibold text-gray-700">80%</span>
                 </div>
               </div>
+              </button>
 
               {/* AI Performance Score */}
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("ai-performance")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-gray-500">AI Performance</span>
                   <Sparkles className="w-3.5 h-3.5 text-gray-400" />
@@ -712,9 +860,15 @@ export function RepDashboard() {
                   <div className="flex-1 h-1.5 bg-gray-200 rounded-sm"></div>
                 </div>
               </div>
+              </button>
 
               {/* Response Time */}
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("response-time")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-gray-500">Response Time</span>
                   <Clock className="w-3.5 h-3.5 text-gray-400" />
@@ -729,9 +883,15 @@ export function RepDashboard() {
                   <span className="text-gray-500">vs last week</span>
                 </div>
               </div>
+              </button>
 
               {/* Active Conversations */}
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("active-conversations")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-gray-500">Active Conversations</span>
                   <MessageSquare className="w-3.5 h-3.5 text-gray-400" />
@@ -751,6 +911,7 @@ export function RepDashboard() {
                   </span>
                 </div>
               </div>
+              </button>
             </div>
           </div>
 
@@ -1729,6 +1890,15 @@ export function RepDashboard() {
           </div>
         </div>
       )}
+
+      <MetricDetailSheet
+        open={!!selectedMetric}
+        metric={selectedMetric}
+        onOpenChange={(open) => {
+          if (!open) setSelectedMetricId(null);
+        }}
+        userRole="rep"
+      />
     </div>
   );
 }

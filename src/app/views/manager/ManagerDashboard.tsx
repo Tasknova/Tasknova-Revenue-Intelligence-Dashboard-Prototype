@@ -36,6 +36,10 @@ import {
 import { Button } from "../../components/ui/button";
 import { Badge } from "../../components/ui/badge";
 import { useState } from "react";
+import {
+  MetricDetailSheet,
+  type MetricDetail,
+} from "../../components/dashboard/shared/MetricDetailSheet";
 
 const todaysAgenda = [
   {
@@ -308,7 +312,116 @@ const teamProductivity = [
   },
 ];
 
+const managerMetricDetails: MetricDetail[] = [
+  {
+    id: "team-quota",
+    title: "Team Quota Detail",
+    description: "Quota pacing across the team against current quarterly target.",
+    highlight: "The team is trending in the right direction, but a few at-risk opportunities are still defining the quarter.",
+    actionLabel: "Open Forecast",
+    actionHref: "/forecast",
+    rows: [
+      { label: "Booked revenue", value: "$5.9M", note: "Closed against a $7.0M team target" },
+      { label: "Gap to plan", value: "$1.1M", note: "Concentrated in seven late-stage deals" },
+      { label: "Monthly momentum", value: "+6%", note: "Better pace than last month across active reps" },
+    ],
+  },
+  {
+    id: "team-pipeline",
+    title: "Team Pipeline Detail",
+    description: "Pipeline coverage and stage distribution across the team.",
+    highlight: "Late-stage coverage is solid, but early-stage replenishment still needs manager pressure.",
+    actionLabel: "Open Pipeline",
+    actionHref: "/deals",
+    rows: [
+      { label: "Total pipeline", value: "$4.2M", note: "Across 41 active opportunities" },
+      { label: "Early stage", value: "$1.8M", note: "Discovery and demo motions needing stronger qualification" },
+      { label: "Late stage", value: "$2.4M", note: "Proposal and negotiation driving current forecast" },
+    ],
+  },
+  {
+    id: "forecast-accuracy",
+    title: "Forecast Accuracy Detail",
+    description: "How often rep and manager calls are landing inside expected forecast ranges.",
+    highlight: "Forecast discipline is strong, which means coaching can stay focused on outlier deals instead of the whole board.",
+    actionLabel: "Open Forecast",
+    actionHref: "/forecast",
+    rows: [
+      { label: "Accurate calls", value: "34", note: "Deals landed inside expected forecast window" },
+      { label: "Missed calls", value: "3", note: "Most misses came from pricing or stakeholder delays" },
+      { label: "Accuracy rate", value: "91%", note: "Healthy signal for team inspection quality" },
+    ],
+  },
+  {
+    id: "team-win-rate",
+    title: "Team Win Rate Detail",
+    description: "Team conversion rate for opportunities that reached a decision point.",
+    highlight: "The biggest improvement is coming from reps who are multi-threading earlier and using ROI proof in pricing conversations.",
+    actionLabel: "Open Analytics",
+    actionHref: "/analytics",
+    rows: [
+      { label: "Won deals", value: "34", note: "Strongest segment is mid-market growth accounts" },
+      { label: "Total decisions", value: "59", note: "Includes closed-won and closed-lost outcomes this quarter" },
+      { label: "Quarterly win rate", value: "58%", note: "Up meaningfully from last quarter" },
+    ],
+  },
+  {
+    id: "team-size",
+    title: "Team Size Detail",
+    description: "Current active selling headcount and performance distribution.",
+    highlight: "Headcount is steady, so the next gains are more about coaching leverage than hiring volume.",
+    actionLabel: "Open Team Performance",
+    actionHref: "/performance",
+    rows: [
+      { label: "Active reps", value: "14", note: "Current fully ramped sellers on the team" },
+      { label: "Top performers", value: "3", note: "Consistently above target and helping team benchmarks" },
+      { label: "Needs support", value: "2", note: "Below-target reps needing active coaching coverage" },
+    ],
+  },
+  {
+    id: "at-risk-deals",
+    title: "At-Risk Deals Detail",
+    description: "Deals currently showing stall or confidence risk signals.",
+    highlight: "Most risk is tied to pricing and stakeholder silence, so intervention timing matters more than more activity volume.",
+    actionLabel: "Open Coaching",
+    actionHref: "/coaching",
+    rows: [
+      { label: "At-risk deals", value: "7", note: "High-value opportunities needing direct manager attention" },
+      { label: "Pipeline at risk", value: "$842K", note: "Weighted risk concentration in enterprise and strategic accounts" },
+      { label: "Common failure mode", value: "Post-pricing silence", note: "Often follows weak ROI anchoring or single-threading" },
+    ],
+  },
+  {
+    id: "coaching-sessions",
+    title: "Coaching Sessions Detail",
+    description: "Weekly coaching throughput and observed impact.",
+    highlight: "Coaching volume is translating into visible call-quality and discovery improvements across the team.",
+    actionLabel: "Open Coaching",
+    actionHref: "/coaching",
+    rows: [
+      { label: "Sessions this week", value: "28", note: "One-on-ones, call reviews, and deal strategy sessions" },
+      { label: "Observed impact", value: "+42%", note: "Lift in target behaviors after recent coaching cycles" },
+      { label: "Highest leverage topic", value: "Discovery", note: "Best gains are coming from better qualification flow" },
+    ],
+  },
+  {
+    id: "avg-sales-cycle",
+    title: "Average Sales Cycle Detail",
+    description: "Cycle time trend for the team’s active and recently closed business.",
+    highlight: "Shorter cycle times are showing up where reps are aligning stakeholders earlier and clarifying next steps in-call.",
+    actionLabel: "Open Revenue",
+    actionHref: "/revenue",
+    rows: [
+      { label: "Average duration", value: "32d", note: "Measured across team opportunities this quarter" },
+      { label: "Improvement", value: "-8d", note: "Faster than prior baseline" },
+      { label: "Fastest motion", value: "Executive-backed deals", note: "Shorter path once the buyer group is aligned early" },
+    ],
+  },
+];
+
 export function ManagerDashboard() {
+  const [selectedMetricId, setSelectedMetricId] = useState<string | null>(null);
+  const selectedMetric = managerMetricDetails.find((metric) => metric.id === selectedMetricId);
   const todoCount = todaysTasks.filter((t) => t.status === "todo").length;
   const inProgressCount = todaysTasks.filter((t) => t.status === "in-progress").length;
   const completedCount = todaysTasks.filter((t) => t.status === "completed").length;
@@ -348,7 +461,12 @@ export function ManagerDashboard() {
             </div>
             <div className="grid grid-cols-4 gap-4">
               {/* Team Quota */}
-              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("team-quota")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">Team Quota</span>
                   <Target className="w-4 h-4 text-gray-400" />
@@ -363,9 +481,15 @@ export function ManagerDashboard() {
                   <span>+6% vs last month</span>
                 </div>
               </div>
+              </button>
 
               {/* Team Pipeline */}
-              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("team-pipeline")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">Team Pipeline</span>
                   <DollarSign className="w-4 h-4 text-gray-400" />
@@ -387,9 +511,15 @@ export function ManagerDashboard() {
                   <span>+18% growth</span>
                 </div>
               </div>
+              </button>
 
               {/* Forecast Accuracy */}
-              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("forecast-accuracy")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">Forecast Accuracy</span>
                   <Activity className="w-4 h-4 text-gray-400" />
@@ -415,9 +545,15 @@ export function ManagerDashboard() {
                   <span>+4% improvement</span>
                 </div>
               </div>
+              </button>
 
               {/* Team Win Rate */}
-              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("team-win-rate")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">Team Win Rate</span>
                   <Award className="w-4 h-4 text-gray-400" />
@@ -438,6 +574,7 @@ export function ManagerDashboard() {
                   <span>+14% vs last quarter</span>
                 </div>
               </div>
+              </button>
             </div>
           </div>
 
@@ -448,7 +585,12 @@ export function ManagerDashboard() {
             </div>
             <div className="grid grid-cols-4 gap-4">
               {/* Team Size */}
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("team-size")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-gray-500">Team Size</span>
                   <Users className="w-3.5 h-3.5 text-gray-400" />
@@ -461,9 +603,15 @@ export function ManagerDashboard() {
                   <span className="text-gray-500">top performers</span>
                 </div>
               </div>
+              </button>
 
               {/* At Risk Deals */}
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("at-risk-deals")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-gray-500">At Risk Deals</span>
                   <AlertTriangle className="w-3.5 h-3.5 text-gray-400" />
@@ -476,9 +624,15 @@ export function ManagerDashboard() {
                   <span className="text-gray-500">at risk</span>
                 </div>
               </div>
+              </button>
 
               {/* Coaching Sessions */}
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("coaching-sessions")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-gray-500">Coaching Sessions</span>
                   <GraduationCap className="w-3.5 h-3.5 text-gray-400" />
@@ -493,9 +647,15 @@ export function ManagerDashboard() {
                   <span className="text-gray-500">impact</span>
                 </div>
               </div>
+              </button>
 
               {/* Avg Sales Cycle */}
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+              <button
+                type="button"
+                onClick={() => setSelectedMetricId("avg-sales-cycle")}
+                className="rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-gray-500">Avg Sales Cycle</span>
                   <Clock className="w-3.5 h-3.5 text-gray-400" />
@@ -510,6 +670,7 @@ export function ManagerDashboard() {
                   <span className="text-gray-500">faster</span>
                 </div>
               </div>
+              </button>
             </div>
           </div>
 
@@ -1423,6 +1584,15 @@ export function ManagerDashboard() {
           </div>
         </section>
       </div>
+
+      <MetricDetailSheet
+        open={!!selectedMetric}
+        metric={selectedMetric}
+        onOpenChange={(open) => {
+          if (!open) setSelectedMetricId(null);
+        }}
+        userRole="manager"
+      />
     </div>
   );
 }

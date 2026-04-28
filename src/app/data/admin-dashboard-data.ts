@@ -117,6 +117,45 @@ export const dashboardMetrics: DashboardMetric[] = [
   },
 ];
 
+export const secondaryDashboardMetrics: DashboardMetric[] = [
+  {
+    id: "system-health",
+    label: "System Health",
+    value: "99.98%",
+    subtitle: "Uptime this month",
+    trend: "All systems operational",
+    trendDirection: "up",
+    accent: "green",
+  },
+  {
+    id: "conversation-quality",
+    label: "Conversation Quality",
+    value: "92%",
+    subtitle: "Avg quality score",
+    trend: "+8% this quarter",
+    trendDirection: "up",
+    accent: "blue",
+  },
+  {
+    id: "data-processed",
+    label: "Data Processed",
+    value: "2.4K",
+    subtitle: "Calls analyzed this week",
+    trend: "+12% vs last week",
+    trendDirection: "up",
+    accent: "purple",
+  },
+  {
+    id: "org-size",
+    label: "Organization Size",
+    value: "134",
+    subtitle: "Active users across 5 departments",
+    trend: "Stable headcount",
+    trendDirection: "neutral",
+    accent: "amber",
+  },
+];
+
 export const metricDrilldowns: DrilldownMetric[] = [
   {
     id: "revenue",
@@ -168,6 +207,61 @@ export const metricDrilldowns: DrilldownMetric[] = [
       { label: "Influenced revenue", value: "$4.8M", note: "Attributed to coaching, recap, and follow-up flows" },
       { label: "Cycle-time reduction", value: "18%", note: "Fastest gains in mid-market" },
       { label: "Hours saved", value: "420 hrs", note: "Across reporting, recap, and email drafting" },
+    ],
+  },
+];
+
+export const secondaryMetricDrilldowns: DrilldownMetric[] = [
+  {
+    id: "system-health",
+    title: "System Health Detail",
+    description: "Operational reliability, latency, and recording pipeline stability.",
+    highlight: "Recording capture and processing stayed healthy across the entire operating week.",
+    actionLabel: "Open System Health",
+    actionHref: "/system-health",
+    rows: [
+      { label: "Uptime", value: "99.98%", note: "No major incidents affecting dashboard or capture flows" },
+      { label: "API latency", value: "124ms", note: "Within expected operating threshold" },
+      { label: "Capture stability", value: "100%", note: "No recording dropouts detected in mock data" },
+    ],
+  },
+  {
+    id: "conversation-quality",
+    title: "Conversation Quality Detail",
+    description: "Average quality signals across team calls and meetings.",
+    highlight: "Quality gains are strongest in teams using recap and memory workflows consistently.",
+    actionLabel: "Open Analytics",
+    actionHref: "/analytics",
+    rows: [
+      { label: "Average score", value: "92%", note: "Up on better next-step clarity and discovery quality" },
+      { label: "Highest-performing team", value: "Mid-Market", note: "Strong call structure and fewer stalled follow-ups" },
+      { label: "Biggest drag", value: "Pricing objections", note: "Still reducing late-stage confidence in some teams" },
+    ],
+  },
+  {
+    id: "data-processed",
+    title: "Processed Data Detail",
+    description: "The volume of calls and conversations flowing through analysis.",
+    highlight: "Input volume increased without hurting processing times, which is a good signal for scale readiness.",
+    actionLabel: "Open Usage",
+    actionHref: "/usage-intelligence",
+    rows: [
+      { label: "Calls analyzed", value: "2.4K", note: "Includes rep, manager, and admin review samples" },
+      { label: "Meetings indexed", value: "612", note: "Feeding customer timeline and recap workflows" },
+      { label: "Emails captured", value: "784", note: "Improving account-level communication context" },
+    ],
+  },
+  {
+    id: "org-size",
+    title: "Organization Detail",
+    description: "Team distribution and active usage footprint.",
+    highlight: "Adoption is broad enough now that manager and admin workflows can rely on shared account memory context.",
+    actionLabel: "Open Usage",
+    actionHref: "/usage-intelligence",
+    rows: [
+      { label: "Active users", value: "134", note: "Spread across five departments" },
+      { label: "Managers", value: "11", note: "Driving most coaching and forecast workflows" },
+      { label: "Daily active sellers", value: "119", note: "Healthy weekly engagement trend" },
     ],
   },
 ];
