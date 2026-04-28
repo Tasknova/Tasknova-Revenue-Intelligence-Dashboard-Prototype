@@ -171,7 +171,7 @@ const sampleNotifications = [
 export function Root() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [userRole] = useState(localStorage.getItem("userRole") || "rep");
+  const [userRole, setUserRole] = useState(localStorage.getItem("userRole") || "rep");
   const [showRoleMenu, setShowRoleMenu] = useState(false);
   const [showTopRoleMenu, setShowTopRoleMenu] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
@@ -209,8 +209,8 @@ export function Root() {
 
   const switchRole = (role: string) => {
     localStorage.setItem("userRole", role);
+    setUserRole(role);
     navigate(`/${role}/dashboard`);
-    window.location.reload();
   };
 
   const markAsRead = (id: string) => {
