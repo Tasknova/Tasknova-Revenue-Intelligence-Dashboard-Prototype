@@ -230,82 +230,53 @@ Summary: Discovery call went well. Customer is interested in AI capabilities and
 
       {/* Main Content */}
       <div className="grid grid-cols-[1fr,480px] gap-0">
-        {/* Left Side - Video & Analysis */}
+        {/* Left Side - Analysis */}
         <div className="bg-white border-r border-gray-200">
-          {/* Video Player */}
-          <div className="relative bg-gradient-to-br from-blue-400 to-blue-600 aspect-video">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center text-white">
-                <div className="text-5xl font-bold mb-2">{activity.company}</div>
-                <p className="text-lg opacity-90">Discovery Call</p>
+          <div className="border-b border-gray-200 p-5">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-4">
+              <div className="rounded-lg bg-blue-50 p-4">
+                <div className="text-xs text-blue-700 uppercase tracking-wide font-semibold mb-1">Call Type</div>
+                <div className="text-lg font-semibold text-gray-900">Discovery Call</div>
+                <div className="text-sm text-gray-600 mt-1">{activity.company}</div>
+              </div>
+              <div className="rounded-lg bg-green-50 p-4">
+                <div className="text-xs text-green-700 uppercase tracking-wide font-semibold mb-1">What Went Well</div>
+                <div className="text-sm font-medium text-gray-900">{activity.strengths?.[0] || "Strong rapport and clear next steps"}</div>
+              </div>
+              <div className="rounded-lg bg-red-50 p-4">
+                <div className="text-xs text-red-700 uppercase tracking-wide font-semibold mb-1">Needs Work</div>
+                <div className="text-sm font-medium text-gray-900">{activity.issues?.[0] || "No major issue captured"}</div>
+              </div>
+              <div className="rounded-lg bg-purple-50 p-4">
+                <div className="text-xs text-purple-700 uppercase tracking-wide font-semibold mb-1">CRM Update</div>
+                <div className="text-sm font-medium text-gray-900">{activity.crmUpdates?.[0] || "Sync notes and next steps"}</div>
               </div>
             </div>
 
-            <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              className="absolute inset-0 flex items-center justify-center group"
-            >
-              <div className="w-20 h-20 bg-black/40 rounded-full flex items-center justify-center backdrop-blur-sm group-hover:bg-black/60 transition-colors">
-                {isPlaying ? (
-                  <Pause className="w-10 h-10 text-white" />
-                ) : (
-                  <Play className="w-10 h-10 text-white ml-1" />
-                )}
-              </div>
-            </button>
-
-            {/* Video Controls */}
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="flex-1 h-1 bg-white/30 rounded-full relative cursor-pointer" onClick={handleProgressClick}>
-                  <div
-                    className="absolute inset-y-0 left-0 bg-blue-500 rounded-full"
-                    style={{ width: `${(currentTime / totalDuration) * 100}%` }}
-                  />
+            <div className="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <div className="text-sm font-semibold text-gray-900">Call Analysis Summary</div>
+                  <p className="text-sm text-gray-600 mt-1">
+                    {activity.aiSummary || "This page focuses on analysis, coaching signal, and follow-up execution instead of a fake video player."}
+                  </p>
                 </div>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 text-sm text-gray-600">
                   <button
                     onClick={() => setIsPlaying(!isPlaying)}
-                    className="p-1.5 hover:bg-white/20 rounded transition-colors"
+                    className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 hover:bg-gray-50"
                   >
-                    {isPlaying ? (
-                      <Pause className="w-5 h-5 text-white" />
-                    ) : (
-                      <Play className="w-5 h-5 text-white" />
-                    )}
+                    {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                    {isPlaying ? "Pause audio" : "Play audio"}
                   </button>
-                  <button className="p-1.5 hover:bg-white/20 rounded transition-colors">
-                    <SkipBack className="w-4 h-4 text-white" />
-                  </button>
-                  <button className="p-1.5 hover:bg-white/20 rounded transition-colors">
-                    <SkipForward className="w-4 h-4 text-white" />
-                  </button>
-                  <button className="p-1.5 hover:bg-white/20 rounded transition-colors">
-                    <RotateCcw className="w-4 h-4 text-white" />
-                  </button>
-                  <button className="p-1.5 hover:bg-white/20 rounded transition-colors">
-                    <RotateCw className="w-4 h-4 text-white" />
-                  </button>
-                  <button className="px-2 py-1 hover:bg-white/20 rounded transition-colors text-white text-xs font-medium">
-                    {playbackSpeed}x
-                  </button>
-                  <button className="p-1.5 hover:bg-white/20 rounded transition-colors">
-                    <Volume1 className="w-4 h-4 text-white" />
-                  </button>
-                  <button className="p-1.5 hover:bg-white/20 rounded transition-colors">
-                    <Subtitles className="w-4 h-4 text-white" />
-                  </button>
-                  <span className="text-white text-xs ml-2">
-                    {formatTime(currentTime)} / {formatTime(totalDuration)}
-                  </span>
+                  <span>{formatTime(currentTime)} / {formatTime(totalDuration)}</span>
                 </div>
-
-                <button className="p-1.5 hover:bg-white/20 rounded transition-colors">
-                  <Maximize2 className="w-4 h-4 text-white" />
-                </button>
+              </div>
+              <div className="mt-3 h-1.5 cursor-pointer rounded-full bg-gray-200" onClick={handleProgressClick}>
+                <div
+                  className="h-full rounded-full bg-blue-500"
+                  style={{ width: `${(currentTime / totalDuration) * 100}%` }}
+                />
               </div>
             </div>
           </div>

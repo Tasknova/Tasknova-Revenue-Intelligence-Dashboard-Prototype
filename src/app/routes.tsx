@@ -31,6 +31,8 @@ import { CustomerDetail } from "./views/shared/CustomerDetail";
 import { LiveCall } from "./views/shared/LiveCall";
 import { Activities } from "./views/shared/Activities";
 import { ComposeEmail } from "./views/shared/ComposeEmail";
+import { Emails } from "./views/shared/Emails";
+import { CRM } from "./views/shared/CRM";
 import { Login } from "./views/auth/Login";
 import { Root } from "./components/Root";
 import { ErrorBoundary } from "./components/ErrorBoundary";
@@ -68,9 +70,14 @@ export const router = createBrowserRouter([
       { path: "settings", element: <Settings /> },
       { path: "ai", element: <AI /> },
       { path: "activities", element: <Activities /> },
+      { path: "emails", element: <Emails /> },
+      { path: "crm", element: <CRM /> },
       { path: "compose-email", element: <ComposeEmail /> },
       { path: "meeting/:id", element: <MeetingDetail /> },
+      { path: "meeting/:id/recording", element: <MeetingDetail /> },
       { path: "customer/:id", element: <CustomerDetail /> },
+      { path: "customer/:id/account-memory", element: <CustomerDetail /> },
+      { path: "customer/:id/vendor-memory", element: <CustomerDetail /> },
       { path: "call/:id", element: <LiveCall /> },
       { path: "activity/:id", element: <RepCallDetails /> },
       { path: "*", element: <NotFound /> },
@@ -104,9 +111,14 @@ export const router = createBrowserRouter([
       { path: "settings", element: <Settings /> },
       { path: "ai", element: <AI /> },
       { path: "activities", element: <Activities /> },
+      { path: "emails", element: <Emails /> },
+      { path: "crm", element: <CRM /> },
       { path: "compose-email", element: <ComposeEmail /> },
       { path: "meeting/:id", element: <MeetingDetail /> },
+      { path: "meeting/:id/recording", element: <MeetingDetail /> },
       { path: "customer/:id", element: <CustomerDetail /> },
+      { path: "customer/:id/account-memory", element: <CustomerDetail /> },
+      { path: "customer/:id/vendor-memory", element: <CustomerDetail /> },
       { path: "call/:id", element: <LiveCall /> },
       { path: "activity/:id", element: <ManagerCallDetails /> },
       { path: "*", element: <NotFound /> },
@@ -138,9 +150,14 @@ export const router = createBrowserRouter([
       { path: "settings", element: <Settings /> },
       { path: "ai", element: <AI /> },
       { path: "activities", element: <Activities /> },
+      { path: "emails", element: <Emails /> },
+      { path: "crm", element: <CRM /> },
       { path: "compose-email", element: <ComposeEmail /> },
       { path: "meeting/:id", element: <MeetingDetail /> },
+      { path: "meeting/:id/recording", element: <MeetingDetail /> },
       { path: "customer/:id", element: <CustomerDetail /> },
+      { path: "customer/:id/account-memory", element: <CustomerDetail /> },
+      { path: "customer/:id/vendor-memory", element: <CustomerDetail /> },
       { path: "call/:id", element: <LiveCall /> },
       { path: "activity/:id", element: <AdminCallDetails /> },
       { path: "system-health", element: <SystemHealth /> },

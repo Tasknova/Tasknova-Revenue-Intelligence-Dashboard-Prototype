@@ -36,6 +36,10 @@ export function ComposeEmail() {
   const reports = searchParams.get("reports") || "";
   const format = searchParams.get("format") || "pdf";
   const quarter = searchParams.get("quarter") || "Q1 2026";
+  const contactName = searchParams.get("contactName") || "there";
+  const companyId = searchParams.get("companyId") || "";
+  const context = searchParams.get("context") || "";
+  const memoryType = searchParams.get("memoryType") || "";
 
   // Determine email content based on type
   const getEmailContent = () => {
@@ -88,6 +92,24 @@ export function ComposeEmail() {
           subject: `Organization Reports - ${new Date().toLocaleDateString()}`,
           body: `Team,\n\nAttached are the requested organization reports:\n\n${reports.split(",").map(r => `• ${r.replace(/-/g, " ")}`).join("\n")}\n\nAll reports include the latest data through ${new Date().toLocaleDateString()}.\n\nPlease review and let me know if you need any additional analysis.\n\nBest regards`
         };
+      case "customer-follow-up":
+        return {
+          to: [contactName === "there" ? `${company} Team` : contactName],
+          subject: `${company} follow-up and next steps`,
+          body: `Hi ${contactName === "there" ? "team" : contactName.split(" ")[0]},\n\nThanks again for the time with ${company}.\n\nHere is a short recap of what we aligned on:\n• Current priority and business goal\n• Implementation and ownership questions\n• The best next step to keep momentum without adding noise\n\nI’ll send the promised details and keep the follow-up lightweight.\n\nBest,\n${userRole === "admin" ? "Michael" : userRole === "manager" ? "Sarah" : "Alex"}`
+        };
+      case "customer-recap":
+        return {
+          to: [contactName === "there" ? `${company} Team` : contactName],
+          subject: `${company} recap: ${context || "recent conversation"}`,
+          body: `Hi ${contactName === "there" ? "team" : contactName.split(" ")[0]},\n\nThanks for the conversation on ${context || "our recent review"}.\n\nKey points captured:\n• We aligned on the immediate priority and success criteria\n• We discussed rollout ownership and timing\n• We identified the best next channel for follow-up and decision support\n\nI’ll send the promised follow-up items shortly so we can keep momentum moving.\n\nBest,\n${userRole === "admin" ? "Michael" : userRole === "manager" ? "Sarah" : "Alex"}`
+        };
+      case "memory-follow-up":
+        return {
+          to: [contactName === "there" ? `${company || "Customer"} Team` : contactName],
+          subject: `${company || "Account"} ${memoryType === "vendor" ? "competitive" : "account"} follow-up`,
+          body: `Hi ${contactName === "there" ? "team" : contactName.split(" ")[0]},\n\nI wanted to follow up with a concise summary based on our recent ${memoryType === "vendor" ? "vendor and competitive" : "account"} context.\n\nWhat I’m keeping in view:\n• Your current goals and rollout priorities\n• The implementation and procurement considerations we discussed\n• The best next action to keep the process moving without adding friction\n\nIf helpful, I can also send this as a short working plan with owners and dates.\n\nBest,\n${userRole === "admin" ? "Michael" : userRole === "manager" ? "Sarah" : "Alex"}`
+        };
       default:
         return {
           to: ["Bill Silver", "Karisma Clarke"],
@@ -125,7 +147,9 @@ export function ComposeEmail() {
           className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span className="text-sm font-medium">Back to Deals</span>
+          <span className="text-sm font-medium">
+            {emailType.includes("customer") || memoryType || companyId ? "Back to Account" : "Back to Deals"}
+          </span>
         </button>
 
         <div className="bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden">

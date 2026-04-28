@@ -32,7 +32,10 @@ import { Badge } from "../../components/ui/badge";
 export default function MeetingDetail() {
   const { id } = useParams();
   const location = useLocation();
-  const [activeTab, setActiveTab] = useState<"insights" | "chapters" | "questions" | "keywords">("insights");
+  const isRecordingRoute = location.pathname.endsWith("/recording");
+  const [activeTab, setActiveTab] = useState<"insights" | "chapters" | "questions" | "keywords">(
+    isRecordingRoute ? "chapters" : "insights",
+  );
 
   // Determine the base path (rep, manager, or admin)
   const basePath = location.pathname.split('/')[1] || 'rep';
@@ -47,6 +50,8 @@ export default function MeetingDetail() {
     type: "STAND UP",
     outcome: "OUTCOME",
     videoUrl: "",
+    recordingStatus: "Recording ready",
+    consentStatus: "Consent logged",
   };
 
   const speakers = [
@@ -176,13 +181,21 @@ export default function MeetingDetail() {
               <Badge variant="outline" className="text-xs">
                 {meeting.type}
               </Badge>
+              {isRecordingRoute && (
+                <Badge className="bg-blue-100 text-blue-700">{meeting.recordingStatus}</Badge>
+              )}
+              {isRecordingRoute && (
+                <Badge className="bg-green-100 text-green-700">{meeting.consentStatus}</Badge>
+              )}
               <Button variant="ghost" size="sm" className="gap-2 text-blue-600">
                 <Settings className="w-4 h-4" />
               </Button>
-              <Button variant="outline" size="sm" className="gap-2">
+              <Link to={`/${basePath}/compose-email?type=customer-recap&context=${encodeURIComponent(meeting.title)}&company=Acme%20Corp&companyId=1`}>
+                <Button variant="outline" size="sm" className="gap-2">
                 <Mail className="w-4 h-4" />
                 Send email
-              </Button>
+                </Button>
+              </Link>
               <Button variant="ghost" size="sm">
                 <MoreVertical className="w-4 h-4" />
               </Button>
@@ -195,6 +208,19 @@ export default function MeetingDetail() {
       <div className="flex h-[calc(100vh-120px)]">
         {/* Left Panel - Video and Analysis */}
         <div className="w-[520px] border-r border-gray-200 bg-white overflow-y-auto">
+          {isRecordingRoute && (
+            <div className="border-b border-blue-200 bg-blue-50 px-4 py-3">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-sm font-semibold text-blue-900">Recording Review</div>
+                  <p className="text-xs text-blue-800">
+                    Passive disclosure was shown, consent was logged, and this recording is ready for review.
+                  </p>
+                </div>
+                <Badge className="bg-white text-blue-700">{meeting.recordingStatus}</Badge>
+              </div>
+            </div>
+          )}
           {/* Video Player */}
           <div className="p-4">
             <div className="relative bg-gray-900 rounded-lg overflow-hidden aspect-video">
@@ -205,7 +231,7 @@ export default function MeetingDetail() {
                 <div className="flex items-center justify-between">
                   <Button size="sm" variant="ghost" className="text-white hover:bg-white/20">
                     <Play className="w-4 h-4 mr-2" />
-                    No Recording Available
+                    {isRecordingRoute ? "Play Recording" : "No Recording Available"}
                   </Button>
                   <div className="text-white text-sm">00:00 / 40:00</div>
                 </div>
